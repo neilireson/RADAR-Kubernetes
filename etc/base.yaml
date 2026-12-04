@@ -5,9 +5,9 @@ base_timeout: 90
 # Context that you use in kubectl to access the Kubernetes cluster. Will be translated to `helm --kube-context <context_name>`
 kubeContext: default
 # Domain name that RADAR-Base installation will be accessible from
-server_name: example.com
+server_name: www.usfd-radarbase.org
 # This email address will be used to notify for SSL certificate expiration
-maintainer_email: MAINTAINER_EMAIL@example.com
+maintainer_email: n.ireson@sheffield.ac.uk
 # Number of Kafka pods that will be installed
 kafka_num_brokers: 3
 # Minimum number of Kafka brokers that should be in sync
@@ -25,7 +25,7 @@ propose_resource_requests_limits: false
 enable_logging_monitoring: false
 # Enable TLS redirection and retrieval of Let's Encrypt certificates.
 # Can be disabled when TLS termination is handled upstream of the on-cluster Nginx reverse proxy.
-enable_tls: true
+enable_tls: false
 
 # Minimal deployment for development (disables TLS, monitoring and logging, sets kafka and minio brokers to 1).
 dev_deployment: false
@@ -223,7 +223,7 @@ cloudnative_postgresql:
 
 management_portal:
   _install: true
-  _chart_version: 1.7.0
+  _chart_version: 1.7.1
   _extra_timeout: 210
   replicaCount: 1  # should be 1
   # Chart 1.7.0 no longer defaults to the CloudNativePG secret; these were the chart defaults up to 1.6.x.
@@ -243,7 +243,7 @@ management_portal:
     enabled: true
     host: smtp
     port: 25
-    from: noreply@example.com
+    from: noreply@usfd-radarbase.org
     starttls: false
     auth: true
 
@@ -308,7 +308,7 @@ radar_appserver:
     enabled: false # -- set to true, if sending of notifications via email should be enabled.
     host: smtp
     port: 25
-    from: noreply@example.com
+    from: noreply@usfd-radarbase.org
     starttls: false
     auth: true
   upload:
