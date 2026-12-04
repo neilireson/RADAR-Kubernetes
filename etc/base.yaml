@@ -223,7 +223,7 @@ cloudnative_postgresql:
 
 management_portal:
   _install: true
-  _chart_version: 1.7.0
+  _chart_version: 1.7.1
   _extra_timeout: 210
   replicaCount: 1  # should be 1
   # Chart 1.7.0 no longer defaults to the CloudNativePG secret; these were the chart defaults up to 1.6.x.
